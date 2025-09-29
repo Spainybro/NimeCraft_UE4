@@ -1,0 +1,16 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "{CAB678EE-4ADA-3806-5359-3BB04F9AFDB9}",
+	"Category": "",
+	"Description": "",
+	"Modules": [
+		{
+			"Name": "NimeCraft_UE4",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine"
+			]
+		}
+	]
+}
