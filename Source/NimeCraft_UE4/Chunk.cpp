@@ -20,11 +20,18 @@ void AChunk::BeginPlay()
 
 	
 
-	for (int i = 0; i < 3; i++)
+	for (int i = 0; i < 8; i++)
 	{
-		chunk[i] = (AVoxel*)GetWorld()->SpawnActor(AVoxel::StaticClass(),&SpawnLoc,&SpawnRot,SpawnParams);
-		SpawnLoc.X = SpawnLoc.X + 100;
-
+		for (int j = 0; j < 8; j++)
+		{
+			for (int k = 0; k < 8; k++)
+			{
+				chunk[i][j][k] = (AVoxel*)GetWorld()->SpawnActor(AVoxel::StaticClass(), &SpawnLoc, &SpawnRot, SpawnParams);
+				SpawnLoc.X = (i * 100);
+				SpawnLoc.Y = (j * 100);
+				SpawnLoc.Z = (k * 100);
+			}
+		}
 	}
 }
 

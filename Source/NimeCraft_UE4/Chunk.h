@@ -20,7 +20,7 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-	AVoxel* chunk[3];
+	AVoxel* chunk[8][8][8];
 
 	FVector SpawnLoc;
 	FRotator SpawnRot;
