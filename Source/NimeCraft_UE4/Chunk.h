@@ -3,9 +3,17 @@
 #pragma once
 
 #include "Voxel.h"
+#include "Voxel_Cobblestone.h"
+#include "Voxel_Stone.h"
+#include "Voxel_Grass.h"
+#include "Voxel_Dirt.h"
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Chunk.generated.h"
+
+constexpr int CHUNK_X = 8;
+constexpr int CHUNK_Y = 8;
+constexpr int CHUNK_Z = 8;
 
 UCLASS()
 class NIMECRAFT_UE4_API AChunk : public AActor
@@ -20,7 +28,10 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-	AVoxel* chunk[8][8][8];
+	AVoxel* chunk[CHUNK_X][CHUNK_Y][CHUNK_Z];
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chunk")
+	float BaseVoxelMeasurement = 1.f;
 
 	FVector SpawnLoc;
 	FRotator SpawnRot;

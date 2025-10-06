@@ -16,7 +16,7 @@ AVoxel::AVoxel()
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh>VoxelMesh(TEXT("/Game/Voxel/VoxelMesh"));
 
-	static ConstructorHelpers::FObjectFinder<UMaterial>VoxelMat(TEXT("/Game/Voxel/Materials/M_Dirt"));
+	static ConstructorHelpers::FObjectFinder<UMaterial>VoxelMat(TEXT("/Game/Voxel/M_Voxel"));
 
 	if (VoxelMesh.Succeeded())
 	{
