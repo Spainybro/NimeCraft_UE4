@@ -51,3 +51,23 @@ FString USaveFile_Read_Write::ReadData(FString SaveDirectory)
 	}
 	
 }
+
+bool USaveFile_Read_Write::SaveDataExists(FString SaveDirectory)
+{
+	SaveDirectory += "SaveData\\";
+	SaveDirectory += "HighScores.txt";
+
+	if (FPlatformFileManager::Get().GetPlatformFile().FileExists(*SaveDirectory))
+	{
+		return true;
+	}
+
+	FString FinalString = "";
+	for (int i = 0;i<9;i++)
+	{
+		FinalString += "AAA-1000";
+		FinalString += LINE_TERMINATOR;
+	}
+
+	return FFileHelper::SaveStringToFile(FinalString, *SaveDirectory);
+}

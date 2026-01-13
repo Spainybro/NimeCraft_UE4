@@ -19,4 +19,6 @@ class NIMECRAFT_UE4_API USaveFile_Read_Write : public UBlueprintFunctionLibrary
 		AllowOverWriting);
 	UFUNCTION(BlueprintCallable, Category = "Custom", meta = (Keywords = "Read"))
 	static FString ReadData(FString SaveDirectory);
+	UFUNCTION(BlueprintCallable, Category = "Custom", meta = (Keywords = "Save"))
+	static bool SaveDataExists(FString SaveDirectory);
 };
