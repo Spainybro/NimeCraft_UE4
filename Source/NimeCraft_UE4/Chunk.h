@@ -7,7 +7,10 @@
 #include "Voxel_Stone.h"
 #include "Voxel_Grass.h"
 #include "Voxel_Dirt.h"
+#include "Voxel_Gold.h"
 #include "CoreMinimal.h"
+#include "Kismet/GameplayStatics.h"
+#include "Math/UnrealMathUtility.h"
 #include "GameFramework/Actor.h"
 #include "Chunk.generated.h"
 
@@ -33,9 +36,19 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chunk")
 	float BaseVoxelMeasurement = 1.f;
 
+	UFUNCTION(BlueprintCallable)
+	void SpawnChunk();
+
+	UFUNCTION(BlueprintCallable)
+	void ResetChunk();
+
+	UFUNCTION(BlueprintCallable)
+	bool GetGoldSpawn();
+
 	FVector SpawnLoc;
 	FRotator SpawnRot;
 	FActorSpawnParameters SpawnParams;
+	bool GoldSpawn;
 
 public:	
 	// Called every frame

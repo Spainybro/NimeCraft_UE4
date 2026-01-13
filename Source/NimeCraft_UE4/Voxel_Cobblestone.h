@@ -14,7 +14,7 @@ class NIMECRAFT_UE4_API AVoxel_Cobblestone : public AVoxel
 {
 	GENERATED_BODY()
 private:
-
+	virtual bool Interact() override;
 public:
 	AVoxel_Cobblestone();
 	

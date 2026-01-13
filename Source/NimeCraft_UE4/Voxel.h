@@ -4,10 +4,13 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "InteractionInterface.h"
+#include "VoxelEnums.h"
 #include "Voxel.generated.h"
 
+
 UCLASS()
-class NIMECRAFT_UE4_API AVoxel : public AActor
+class NIMECRAFT_UE4_API AVoxel : public AActor, public IInteractionInterface
 {
 	GENERATED_BODY()
 	
@@ -24,6 +27,13 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Material");
 	class UMaterial* BaseVoxelMat;
+
+	virtual bool Interact() override;
+
+	int XPValue;
+
+	EVoxelType VoxelType;
+
 
 public:	
 	// Called every frame

@@ -10,6 +10,7 @@
 #include "HeadMountedDisplayFunctionLibrary.h"
 #include "Kismet/GameplayStatics.h"
 #include "MotionControllerComponent.h"
+#include "Chunk.h"
 #include "XRMotionControllerBase.h" // for FXRMotionControllerBase::RightHandSourceId
 #include <DrawDebugHelpers.h>
 
@@ -83,6 +84,9 @@ ANimeCraft_UE4Character::ANimeCraft_UE4Character()
 
 	// Uncomment the following line to turn motion controllers on by default:
 	//bUsingMotionControllers = true;
+	CurrentTime = 0;
+	TimeCap = CHUNK_Y * CHUNK_Z;
+	Mining = true;
 }
 
 void ANimeCraft_UE4Character::BeginPlay()
@@ -141,9 +145,13 @@ void ANimeCraft_UE4Character::SetupPlayerInputComponent(class UInputComponent* P
 
 void ANimeCraft_UE4Character::OnFire()
 {
-	if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 3.f, FColor::Cyan, TEXT("Bang!!"));
-	TraceForward();
+	if (Mining)
+	{
+		TraceForward();
+		Interact();
+	}
 	
+
 }
 
 void ANimeCraft_UE4Character::OnResetVR()
@@ -160,6 +168,8 @@ void ANimeCraft_UE4Character::BeginTouch(const ETouchIndex::Type FingerIndex, co
 	if ((FingerIndex == TouchItem.FingerIndex) && (TouchItem.bMoved == false))
 	{
 		OnFire();
+
+		
 	}
 	TouchItem.bIsPressed = true;
 	TouchItem.FingerIndex = FingerIndex;
@@ -190,15 +200,31 @@ void ANimeCraft_UE4Character::TraceForward()
 
 	FCollisionQueryParams TraceParams;
 
-	DrawDebugLine(GetWorld(), StartPoint, EndPoint, FColor::Blue, false, 2.0f);
+	//DrawDebugLine(GetWorld(), StartPoint, EndPoint, FColor::Blue, false, 2.0f);
 
 	bool bHit = GetWorld()->LineTraceSingleByChannel(HitResult, StartPoint, EndPoint, ECC_Visibility, TraceParams);
 
 	if (bHit)
 	{
-		if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Blue, FString::Printf(TEXT("You have hit %s"), *HitResult.GetActor()->GetName()));
-		DrawDebugBox(GetWorld(), HitResult.ImpactPoint, FVector(5, 5, 5), FColor::Cyan, false, 2.0f);
+		//if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Blue, FString::Printf(TEXT("You have hit %s"), *HitResult.GetActor()->GetName()));
+		//DrawDebugBox(GetWorld(), HitResult.ImpactPoint, FVector(5, 5, 5), FColor::Cyan, false, 2.0f);
+
+		//TargetVoxel = Cast<AVoxel>(HitResult.GetActor());
+
+		if (HitResult.GetActor()->GetClass()->ImplementsInterface(UInteractionInterface::StaticClass()))
+		{
+			FoundGold = Cast<IInteractionInterface>(HitResult.GetActor())->Interact();
+		}
+
+
 	}
+
+
+}
+
+bool ANimeCraft_UE4Character::Interact()
+{
+	return false;
 }
 
 //Commenting this section out to be consistent with FPS BP template.
@@ -282,4 +308,59 @@ bool ANimeCraft_UE4Character::EnableTouchscreenMovement(class UInputComponent* P
 	}
 	
 	return false;
+}
+
+void ANimeCraft_UE4Character::CheckTime()
+{
+	
+	if (TimeCap <= CurrentTime)
+	{
+		Mining = false;
+	}
+
+
+}
+
+void ANimeCraft_UE4Character::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+	if (Mining)
+	{
+		CurrentTime += DeltaTime;
+		CheckTime();
+	}
+
+
+}
+
+float ANimeCraft_UE4Character::GetPlayerTime()
+{
+	return CurrentTime;
+}
+
+void ANimeCraft_UE4Character::ResetPlayerTime()
+{
+	CurrentTime = 0;
+}
+
+
+int ANimeCraft_UE4Character::GetTimeCap()
+{
+	return TimeCap;
+}
+
+void ANimeCraft_UE4Character::SetMining(bool MiningSet)
+{
+	Mining = MiningSet;
+}
+
+bool ANimeCraft_UE4Character::GetMining()
+{
+	return Mining;
+}
+
+bool ANimeCraft_UE4Character::GetFoundGold()
+{
+	return FoundGold;
 }

@@ -16,9 +16,19 @@ void AChunk::BeginPlay()
 {
 	Super::BeginPlay();
 
+	SpawnChunk();
+}
+
+void AChunk::SpawnChunk()
+{
 	SpawnParams.OverrideLevel = GetLevel();
 
 	FVector VoxelScale = FVector(BaseVoxelMeasurement, BaseVoxelMeasurement, BaseVoxelMeasurement);
+
+	int GoldX = FMath::RandRange(0, CHUNK_X - 1);
+	int GoldY = FMath::RandRange(0, CHUNK_Y - 1);
+	int GoldZ = FMath::RandRange(1, CHUNK_Z - 3);
+	GoldSpawn = false;
 
 	for (int z = 0; z < CHUNK_Z; z++)
 	{
@@ -42,10 +52,23 @@ void AChunk::BeginPlay()
 					}
 					else
 					{
-						chunk[x][y][z] = (AVoxel_Stone*)GetWorld()->SpawnActor(AVoxel_Stone::StaticClass(), &SpawnLoc, &SpawnRot, SpawnParams);
+						if (x == GoldX && y == GoldY && z == GoldZ)
+						{
+							chunk[x][y][z] = (AVoxel_Gold*)GetWorld()->SpawnActor(AVoxel_Gold::StaticClass(), &SpawnLoc, &SpawnRot, SpawnParams);
+							if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Spawned Gold"));
+							GoldSpawn = true;
+
+						}
+						else
+						{
+							chunk[x][y][z] = (AVoxel_Stone*)GetWorld()->SpawnActor(AVoxel_Stone::StaticClass(), &SpawnLoc, &SpawnRot, SpawnParams);
+						}
+
 					}
 				}
 				else { chunk[x][y][z] = (ADirt*)GetWorld()->SpawnActor(ADirt::StaticClass(), &SpawnLoc, &SpawnRot, SpawnParams); }
+
+
 
 
 
@@ -56,6 +79,24 @@ void AChunk::BeginPlay()
 			}
 		}
 	}
+	if (!GoldSpawn) ResetChunk();
+}
+
+void AChunk::ResetChunk()
+{
+	TArray<AActor*> FoundActors;
+	UGameplayStatics::GetAllActorsOfClass(GetWorld(), AVoxel::StaticClass(), FoundActors);
+	for (int i = 0; i < sizeof(FoundActors); i++)
+	{
+		FoundActors[i]->Destroy();
+
+	}
+	SpawnChunk();
+}
+
+bool AChunk::GetGoldSpawn()
+{
+	return GoldSpawn;
 }
 
 // Called every frame

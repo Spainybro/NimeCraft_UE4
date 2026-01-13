@@ -14,5 +14,7 @@ AGrass::AGrass()
 
 		BaseVoxelMesh->SetMaterial(0, BaseVoxelMat);
 	}
+	XPValue = 1;
 
+	VoxelType = EVoxelType::GRASS;
 }

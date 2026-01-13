@@ -4,7 +4,10 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "InteractionInterface.h"
+#include "Voxel.h"
 #include "NimeCraft_UE4Character.generated.h"
+
 
 class UInputComponent;
 class USkeletalMeshComponent;
@@ -15,7 +18,7 @@ class UAnimMontage;
 class USoundBase;
 
 UCLASS(config=Game)
-class ANimeCraft_UE4Character : public ACharacter
+class ANimeCraft_UE4Character : public ACharacter, public IInteractionInterface
 {
 	GENERATED_BODY()
 
@@ -126,6 +129,13 @@ protected:
 	TouchData	TouchItem;
 
 	void TraceForward();
+
+	virtual bool Interact() override;
+
+	AVoxel* TargetVoxel;
+
+	float CurrentTime;
+	int TimeCap;
 	
 protected:
 	// APawn interface
@@ -140,11 +150,34 @@ protected:
 	 */
 	bool EnableTouchscreenMovement(UInputComponent* InputComponent);
 
+	void CheckTime();
+	bool Mining ;
+	bool FoundGold;
+
+	virtual void Tick(float DeltaTime) override;
+
 public:
 	/** Returns Mesh1P subobject **/
 	USkeletalMeshComponent* GetMesh1P() const { return Mesh1P; }
 	/** Returns FirstPersonCameraComponent subobject **/
 	UCameraComponent* GetFirstPersonCameraComponent() const { return FirstPersonCameraComponent; }
+
+	UFUNCTION(BlueprintCallable)
+		float GetPlayerTime();
+	UFUNCTION(BlueprintCallable)
+		void ResetPlayerTime();
+	UFUNCTION(BlueprintCallable)
+		int GetTimeCap();
+	UFUNCTION(BlueprintCallable)
+		void SetMining(bool MiningSet);
+	UFUNCTION(BlueprintCallable)
+		bool GetMining();
+	UFUNCTION(BlueprintCallable)
+		bool GetFoundGold();
+
+
+		
+
 
 };
 

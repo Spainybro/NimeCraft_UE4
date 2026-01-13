@@ -13,6 +13,9 @@ AVoxel::AVoxel()
 
 	BaseVoxelMat = CreateDefaultSubobject<UMaterial>(TEXT("Base Voxel Mat"));
 
+	XPValue = 1;
+
+	VoxelType = EVoxelType::BASE_VOXEL;
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh>VoxelMesh(TEXT("/Game/Voxel/VoxelMesh"));
 
@@ -45,6 +48,14 @@ void AVoxel::BeginPlay()
 {
 	Super::BeginPlay();
 	
+}
+
+bool AVoxel::Interact()
+{
+	if (VoxelType != EVoxelType::COBBLE)
+	Destroy();
+
+	return false;
 }
 
 // Called every frame

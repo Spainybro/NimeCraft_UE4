@@ -15,4 +15,6 @@ AVoxel_Stone::AVoxel_Stone()
 		BaseVoxelMesh->SetMaterial(0, BaseVoxelMat);
 	}
 
+	VoxelType = EVoxelType::STONE;
+
 }

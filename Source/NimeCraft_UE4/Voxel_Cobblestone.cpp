@@ -3,6 +3,13 @@
 
 #include "Voxel_Cobblestone.h"
 
+
+bool AVoxel_Cobblestone::Interact()
+{
+
+	return false;
+}
+
 AVoxel_Cobblestone::AVoxel_Cobblestone()
 {
 
